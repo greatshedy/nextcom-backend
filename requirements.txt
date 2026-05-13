@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+astrapy
+python-dotenv
+argon2-cffi
+python-jose[cryptography]
+cryptography
+pydantic
+email-validator
+requests
