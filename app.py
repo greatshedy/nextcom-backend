@@ -29,7 +29,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 # Update this list with your production domains
-origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+origins = [origin.strip().rstrip('/') for origin in raw_origins if origin.strip()]
 
 app.add_middleware(
     CORSMiddleware,
