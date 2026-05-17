@@ -18,10 +18,15 @@ db = client.get_database(
 )
 
 
-user=db.create_collection("users")
-product=db.create_collection("products")
-orders=db.create_collection("orders")
+def get_or_create_collection(db, collection_name):
+    try:
+        return db.create_collection(collection_name)
+    except Exception as e:
+        return db.get_collection(collection_name)
 
+user = get_or_create_collection(db, "users")
+product = get_or_create_collection(db, "products")
+orders = get_or_create_collection(db, "orders")
 
 
 
